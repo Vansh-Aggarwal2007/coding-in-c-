@@ -11,7 +11,7 @@ bool dfs_visit(vector<int> adj[], vector<bool>& visited1, vector<bool>& visited2
         if (visited2[adj[i][j]] == true)
             return true;
 
-        if (!visited1[adj[i][j]] && dfs_visit(adj, visited1, visited2, adj[i][j]))
+        if (!visited2[adj[i][j]] && dfs_visit(adj, visited1, visited2, adj[i][j]))
             return true;
     }
 
