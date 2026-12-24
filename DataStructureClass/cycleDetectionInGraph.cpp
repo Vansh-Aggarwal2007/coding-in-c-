@@ -11,7 +11,7 @@ bool dfs_visit(vector<int> adj[], vector<bool>& visited1, vector<bool>& visited2
         if (visited2[adj[i][j]] == true)
             return true;
 
-        if (!visited2[adj[i][j]] && dfs_visit(adj, visited1, visited2, adj[i][j]))
+        if (!visited1[adj[i][j]] && dfs_visit(adj, visited1, visited2, adj[i][j]))
             return true;
     }
 
@@ -38,7 +38,7 @@ int main() {
     adj[0].push_back(1);
     adj[1].push_back(2);
     adj[2].push_back(3);
-    adj[0].push_back(3); 
+    adj[3].push_back(0); 
 
     if (cycledetection(adj, v)) {
         cout << "Cycle detected" << endl;
